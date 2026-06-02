@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- Definición del elemento raíz -->
+    <xs:element name="reporte_imss">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="metadatos" type="MetadatosType"/>
+                <xs:element name="resultados" type="ResultadosType"/>
+                <xs:element name="resumen_ejecutivo" type="ResumenEjecutivoType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Tipo para metadatos -->
+    <xs:complexType name="MetadatosType">
+        <xs:sequence>
+            <xs:element name="titulo" type="xs:string"/>
+            <xs:element name="fuente" type="xs:string"/>
+            <xs:element name="url_dataset" type="xs:string"/>
+            <xs:element name="fecha_generacion" type="xs:string"/>
+            <xs:element name="total_documentos" type="xs:integer"/>
+            <xs:element name="graficas">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="grafica" maxOccurs="unbounded">
+                            <xs:complexType>
+                                <xs:attribute name="ruta" type="xs:string"/>
+                                <xs:attribute name="nombre" type="xs:string"/>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Tipo para resultados -->
+    <xs:complexType name="ResultadosType">
+        <xs:sequence>
+            <xs:element name="pipeline" maxOccurs="unbounded">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:choice>
+                            <xs:element name="entidad" type="EntidadType" maxOccurs="unbounded"/>
+                            <xs:element name="periodo" type="PeriodoType" maxOccurs="unbounded"/>
+                            <xs:element name="grupo" type="GrupoType" maxOccurs="unbounded"/>
+                            <xs:element name="tipo" type="TipoType" maxOccurs="unbounded"/>
+                            <xs:element name="region" type="RegionType" maxOccurs="unbounded"/>
+                        </xs:choice>
+                    </xs:sequence>
+                    <xs:attribute name="nombre" type="xs:string" use="required"/>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Tipos auxiliares -->
+    <xs:complexType name="EntidadType">
+        <xs:attribute name="nombre" type="xs:string"/>
+        <xs:attribute name="total" type="xs:integer"/>
+        <xs:attribute name="crecimiento" type="xs:integer" use="optional"/>
+    </xs:complexType>
+
+    <xs:complexType name="PeriodoType">
+        <xs:attribute name="anio" type="xs:integer"/>
+        <xs:attribute name="mes" type="xs:integer"/>
+        <xs:attribute name="total" type="xs:integer"/>
+    </xs:complexType>
+
+    <xs:complexType name="GrupoType">
+        <xs:attribute name="sexo" type="xs:string"/>
+        <xs:attribute name="total" type="xs:integer"/>
+        <xs:attribute name="promedio" type="xs:decimal"/>
+    </xs:complexType>
+
+    <xs:complexType name="TipoType">
+        <xs:attribute name="categoria" type="xs:string"/>
+        <xs:attribute name="total" type="xs:integer"/>
+    </xs:complexType>
+
+    <xs:complexType name="RegionType">
+        <xs:attribute name="nombre" type="xs:string"/>
+        <xs:attribute name="total" type="xs:integer"/>
+        <xs:attribute name="masa_salarial" type="xs:decimal"/>
+    </xs:complexType>
+
+    <!-- Tipo para resumen ejecutivo -->
+    <xs:complexType name="ResumenEjecutivoType">
+        <xs:sequence>
+            <xs:element name="top_entidad_2024" type="xs:string"/>
+            <xs:element name="porcentaje_mujeres" type="xs:decimal"/>
+            <xs:element name="region_mayor_masa_salarial" type="xs:string"/>
+            <xs:element name="mayor_crecimiento_2015_2024" type="xs:string"/>
+            <xs:element name="total_asegurados_nacional" type="xs:integer"/>
+        </xs:sequence>
+    </xs:complexType>
+
+</xs:schema>
